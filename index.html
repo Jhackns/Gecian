@@ -3,1441 +3,1059 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Grupo Gecian - Gestión Inmobiliaria. Maximizamos el valor de tus activos inmobiliarios con gestión integral y visión estratégica.">
-  <title>Grupo Gecian | Gestión Inmobiliaria</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Grupo Gecian - HTML Widget</title>
+</head>
+
+<body style="margin: 0; padding: 0;">
+
+  <!-- ========================================== -->
+  <!-- COPIA DESDE AQUÍ PARA EL WIDGET DE ELEMENTOR -->
+  <!-- ========================================== -->
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
 
-    :root {
-      --primary: #0a1628;
-      --primary-light: #132240;
-      --accent: #c9a84c;
-      --accent-light: #e0c36a;
-      --accent-dark: #a8893a;
-      --white: #ffffff;
-      --gray: #94a3b8;
-      --gray-light: #e2e8f0;
-      --orange: #e67e22;
-      --orange-dark: #d35400;
-      --text: #1e293b;
-      --radius: 12px;
-      --shadow: 0 4px 24px rgba(0, 0, 0, .12);
-      --transition: all .3s ease
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    body {
+    .gecian-wrapper {
       font-family: 'Montserrat', sans-serif;
-      color: var(--text);
+      color: #1e293b;
       line-height: 1.6;
-      overflow-x: hidden
+      box-sizing: border-box;
+      overflow-x: hidden;
     }
 
-    img {
-      max-width: 100%;
-      display: block
+    .gecian-wrapper * {
+      box-sizing: border-box;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit
-    }
-
-    .container {
+    .gecian-container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px
+      padding: 0 20px;
     }
 
-    .navbar {
-      background: var(--primary);
-      padding: 16px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(10px)
+    /* Header / Hero */
+    .gecian-hero {
+      background-color: #001D3D;
+      color: #ffffff;
+      padding: 30px 0 80px;
     }
 
-    .nav-inner {
+    .gecian-header {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-bottom: 60px;
+    }
+
+    .gecian-logo {
       display: flex;
       align-items: center;
-      justify-content: space-between
+      gap: 12px;
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
-
-    .logo-icon {
+    .gecian-logo-icon {
       width: 40px;
       height: 40px;
-      border: 2px solid var(--accent);
+      border: 2px solid #C5A059;
       border-radius: 8px;
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 18px
-    }
-
-    .logo-text h2 {
-      color: var(--white);
-      font-size: 18px;
-      letter-spacing: 3px
-    }
-
-    .logo-text span {
-      color: var(--accent);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase
-    }
-
-    .nav-links {
       display: flex;
-      gap: 28px;
-      list-style: none
-    }
-
-    .nav-links a {
-      color: var(--gray-light);
-      font-size: 13px;
-      font-weight: 500;
-      transition: var(--transition);
-      position: relative
-    }
-
-    .nav-links a:hover {
-      color: var(--accent)
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: var(--transition)
-    }
-
-    .nav-links a:hover::after {
-      width: 100%
-    }
-
-    .nav-cta {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: var(--primary);
-      padding: 10px 24px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      transition: var(--transition);
-      border: none;
-      cursor: pointer
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 16px rgba(201, 168, 76, .4)
-    }
-
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 60%, var(--primary-light) 100%);
-      padding: 80px 0 60px;
-      position: relative;
-      overflow: hidden
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 50%;
-      height: 100%;
-      background: url('img/hero-building.png') center/cover;
-      opacity: .3
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
       align-items: center;
-      position: relative;
-      z-index: 1
-    }
-
-    .hero-content h1 {
-      font-size: 52px;
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 20px
-    }
-
-    .hero-content h1 span {
-      display: block;
-      background: linear-gradient(135deg, var(--accent), var(--accent-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent
-    }
-
-    .hero-content p {
-      color: var(--gray);
-      font-size: 16px;
-      margin-bottom: 32px;
-      max-width: 440px;
-      line-height: 1.8
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 48px
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: var(--primary);
-      padding: 14px 32px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: var(--transition);
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(201, 168, 76, .3)
-    }
-
-    .btn-outline {
-      border: 2px solid rgba(201, 168, 76, .4);
-      color: var(--accent);
-      padding: 14px 32px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      background: transparent;
-      cursor: pointer;
-      transition: var(--transition)
-    }
-
-    .btn-outline:hover {
-      border-color: var(--accent);
-      background: rgba(201, 168, 76, .1)
-    }
-
-    .hero-features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px
-    }
-
-    .hero-feat {
-      text-align: center;
-      padding: 16px 8px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .05);
-      border: 1px solid rgba(201, 168, 76, .15);
-      transition: var(--transition)
-    }
-
-    .hero-feat:hover {
-      background: rgba(201, 168, 76, .1);
-      transform: translateY(-4px)
-    }
-
-    .hero-feat-icon {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: rgba(201, 168, 76, .15);
-      display: grid;
-      place-items: center
-    }
-
-    .hero-feat-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.5
-    }
-
-    .hero-feat h4 {
-      color: var(--white);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: 600
-    }
-
-    .hero-image {
-      position: relative;
-      display: flex;
-      justify-content: center
-    }
-
-    .hero-image img {
-      border-radius: 16px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
-      max-height: 480px;
-      object-fit: cover;
-      width: 100%
-    }
-
-    .hero-image::after {
-      content: '';
-      position: absolute;
-      inset: -8px;
-      border: 2px solid rgba(201, 168, 76, .2);
-      border-radius: 20px;
-      pointer-events: none
-    }
-
-    .services {
-      padding: 80px 0;
-      background: var(--white)
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 56px
-    }
-
-    .section-title h2 {
-      font-size: 28px;
+      justify-content: center;
+      color: #C5A059;
       font-weight: 800;
-      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .gecian-logo-text h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 2px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .gecian-logo-text span {
+      font-size: 9px;
+      color: #C5A059;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .gecian-hero-content {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .gecian-hero-text {
+      flex: 1;
+    }
+
+    .gecian-hero-text h1 {
+      font-size: 52px;
+      font-weight: 800;
+      margin: 0 0 20px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .gecian-hero-text h1 span {
+      color: #C5A059;
+      display: block;
+    }
+
+    .gecian-hero-text p {
+      font-size: 16px;
+      margin-bottom: 40px;
+      max-width: 450px;
+      color: #e2e8f0;
+    }
+
+    .gecian-hero-features {
+      display: flex;
+      gap: 20px;
+    }
+
+    .gecian-hf-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .gecian-hf-icon {
+      width: 50px;
+      height: 50px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gecian-hf-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: #C5A059;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .gecian-hf-item span {
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .gecian-hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .gecian-hero-image img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Services */
+    .gecian-services {
+      padding: 80px 0;
+      background-color: #ffffff;
+    }
+
+    .gecian-title-center {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .gecian-title-center h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #001D3D;
+      text-transform: uppercase;
+      margin: 0;
       position: relative;
       display: inline-block;
-      padding-bottom: 12px
+      padding-bottom: 10px;
     }
 
-    .section-title h2::after {
+    .gecian-title-center h2::after {
       content: '';
       position: absolute;
       bottom: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 60px;
+      width: 50px;
       height: 3px;
-      background: var(--accent);
-      border-radius: 4px
+      background-color: #C5A059;
     }
 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px
+    .gecian-services-grid {
+      display: flex;
+      gap: 24px;
     }
 
-    .service-card {
-      padding: 32px 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--gray-light);
+    .gecian-service-card {
+      flex: 1;
+      padding: 30px 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
       text-align: center;
-      transition: var(--transition);
-      background: var(--white)
+      background: #ffffff;
     }
 
-    .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: var(--shadow);
-      border-color: var(--accent)
+    .gecian-service-card.highlight {
+      background-color: #001D3D;
+      border-color: #001D3D;
     }
 
-    .service-card.featured {
-      background: var(--primary);
-      border-color: var(--primary)
-    }
-
-    .service-card.featured h3,
-    .service-card.featured p {
-      color: var(--white)
-    }
-
-    .service-icon {
+    .gecian-service-icon {
       width: 64px;
       height: 64px;
+      background-color: rgba(197, 160, 89, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin: 0 auto 20px;
-      border-radius: 16px;
-      background: rgba(201, 168, 76, .1);
-      display: grid;
-      place-items: center
     }
 
-    .service-card.featured .service-icon {
-      background: rgba(201, 168, 76, .2)
-    }
-
-    .service-icon svg {
+    .gecian-service-icon svg {
       width: 32px;
       height: 32px;
-      stroke: var(--accent);
+      stroke: #001D3D;
       fill: none;
-      stroke-width: 1.5
+      stroke-width: 1.5;
     }
 
-    .service-card h3 {
-      font-size: 14px;
+    .gecian-service-card.highlight .gecian-service-icon svg {
+      stroke: #C5A059;
+    }
+
+    .gecian-service-card h3 {
+      font-size: 15px;
+      color: #001D3D;
+      margin: 0 0 12px;
       font-weight: 700;
-      margin-bottom: 12px;
       text-transform: uppercase;
-      letter-spacing: .5px
     }
 
-    .service-card p {
+    .gecian-service-card.highlight h3 {
+      color: #ffffff;
+    }
+
+    .gecian-service-card p {
       font-size: 13px;
-      color: var(--gray);
-      line-height: 1.7
+      color: #64748b;
+      margin: 0;
     }
 
-    .stats {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      padding: 48px 0
+    .gecian-service-card.highlight p {
+      color: #e2e8f0;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px
+    /* Stats */
+    .gecian-stats {
+      background-color: #001D3D;
+      padding: 50px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .stat-item {
-      text-align: center;
-      padding: 20px;
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, .05);
-      border: 1px solid rgba(201, 168, 76, .15)
+    .gecian-stats-grid {
+      display: flex;
+      justify-content: space-between;
+      text-align: left;
+      align-items: center;
     }
 
-    .stat-number {
-      font-size: 36px;
+    .gecian-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .gecian-stat-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .gecian-stat-icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: #C5A059;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .gecian-stat-text h4 {
+      font-size: 28px;
       font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 4px
+      color: #C5A059;
+      margin: 0 0 4px;
+      line-height: 1;
     }
 
-    .stat-label {
-      color: var(--gray);
+    .gecian-stat-text p {
       font-size: 12px;
-      font-weight: 500;
+      color: #ffffff;
+      margin: 0;
       text-transform: uppercase;
-      letter-spacing: 1px
+      font-weight: 500;
     }
 
-    .projects-section {
+    /* Projects & Calculator */
+    .gecian-projects-calc {
       padding: 80px 0;
-      background: #f8fafc
+      background-color: #f8fafc;
     }
 
-    .projects-layout {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: 32px;
-      align-items: start
+    .gecian-pc-layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
     }
 
-    .section-title-left {
-      margin-bottom: 32px
+    .gecian-projects {
+      flex: 2.2;
     }
 
-    .section-title-left h2 {
+    .gecian-projects h2 {
       font-size: 20px;
       font-weight: 800;
-      color: var(--primary);
+      color: #C5A059;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      padding-bottom: 12px;
-      border-bottom: 3px solid var(--accent);
-      display: inline-block
+      margin: 0 0 30px;
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px
+    .gecian-projects-grid {
+      display: flex;
+      gap: 20px;
     }
 
-    .project-card {
-      background: var(--white);
-      border-radius: var(--radius);
+    .gecian-project-card {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, .06);
-      transition: var(--transition);
-      border: 1px solid var(--gray-light)
+      border: 1px solid #e2e8f0;
     }
 
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow)
-    }
-
-    .project-img {
+    .gecian-project-img {
       height: 160px;
-      overflow: hidden;
-      position: relative
+      background-color: #cbd5e1;
+      position: relative;
     }
 
-    .project-img img {
+    .gecian-project-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: var(--transition)
     }
 
-    .project-card:hover .project-img img {
-      transform: scale(1.05)
+    .gecian-project-info {
+      padding: 20px;
     }
 
-    .project-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--accent);
-      color: var(--primary);
-      font-size: 10px;
+    .gecian-project-info h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #001D3D;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 20px
     }
 
-    .project-info {
-      padding: 16px
+    .gecian-project-info p {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: #64748b;
     }
 
-    .project-info h3 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px
-    }
-
-    .project-info .project-type {
-      font-size: 11px;
-      color: var(--gray);
-      margin-bottom: 10px
-    }
-
-    .project-meta {
+    .gecian-project-meta {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      color: var(--gray);
-      padding-top: 10px;
-      border-top: 1px solid var(--gray-light)
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+      margin-bottom: 12px;
     }
 
-    .project-meta span {
+    .gecian-project-meta span {
       display: flex;
       align-items: center;
-      gap: 4px
+      gap: 4px;
     }
 
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent);
+    .gecian-project-link {
+      color: #C5A059;
       font-size: 12px;
-      font-weight: 600;
-      margin-top: 12px;
-      transition: var(--transition)
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .project-link:hover {
-      gap: 10px
+    /* Calculator */
+    .gecian-calculator {
+      flex: 1;
+      background-color: #001D3D;
+      /* Azul marino exacto */
+      border: 2px solid #C5A059;
+      /* Borde dorado */
+      border-radius: 12px;
+      padding: 30px;
+      color: #ffffff;
     }
 
-    .calculator {
-      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-      border-radius: var(--radius);
-      padding: 28px;
-      color: var(--white)
-    }
-
-    .calculator h3 {
+    .gecian-calculator h3 {
+      text-transform: uppercase;
       font-size: 16px;
-      font-weight: 800;
       text-align: center;
-      margin-bottom: 24px;
-      text-transform: uppercase;
-      letter-spacing: 1px
+      margin: 0 0 24px;
+      font-weight: 800;
+      color: #ffffff;
     }
 
-    .calc-group {
-      margin-bottom: 16px
+    .gecian-input-group {
+      margin-bottom: 16px;
     }
 
-    .calc-group label {
+    .gecian-input-group label {
+      display: block;
       font-size: 11px;
+      margin-bottom: 6px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: .5px;
-      display: block;
-      margin-bottom: 6px
+      color: #C5A059;
     }
 
-    .calc-group select,
-    .calc-group input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 2px solid rgba(255, 255, 255, .3);
-      background: rgba(255, 255, 255, .15);
-      color: var(--white);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 13px;
-      transition: var(--transition)
-    }
-
-    .calc-group select option {
-      color: var(--text);
-      background: var(--white)
-    }
-
-    .calc-group select:focus,
-    .calc-group input:focus {
-      outline: none;
-      border-color: var(--white);
-      background: rgba(255, 255, 255, .25)
-    }
-
-    .calc-group input::placeholder {
-      color: rgba(255, 255, 255, .6)
-    }
-
-    .calc-btn {
+    .gecian-input-group input {
       width: 100%;
       padding: 12px;
-      background: var(--primary);
-      color: var(--accent);
-      border: none;
-      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      /* Bordes dorados suaves */
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border-radius: 6px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
+      font-size: 13px;
+    }
+
+    .gecian-input-group input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .gecian-calc-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #C5A059;
+      /* Boton dorado */
+      color: #001D3D;
+      border: none;
+      border-radius: 6px;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-top: 8px
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 13px;
     }
 
-    .calc-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, .3)
-    }
-
-    .calc-result {
-      margin-top: 20px;
-      background: rgba(0, 0, 0, .15);
-      border-radius: 12px;
+    .gecian-calc-result {
+      margin-top: 24px;
+      background: rgba(197, 160, 89, 0.1);
+      /* Fondo con toque dorado */
       padding: 20px;
-      text-align: center
-    }
-
-    .calc-result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px
-    }
-
-    .calc-result .result-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: .8
-    }
-
-    .calc-result .result-value {
-      font-size: 36px;
-      font-weight: 900
-    }
-
-    .calc-result .result-horizon {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: .8
-    }
-
-    .calc-result .result-horizon strong {
-      display: block;
-      font-size: 20px;
-      opacity: 1
-    }
-
-    .process {
-      padding: 80px 0;
-      background: var(--white)
-    }
-
-    .process-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
-      align-items: start;
-      margin-top: 40px
-    }
-
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px
-    }
-
-    .step {
-      text-align: center;
-      padding: 20px 8px;
-      position: relative
-    }
-
-    .step-number {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: var(--primary);
-      font-size: 18px;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 12px
-    }
-
-    .step-icon {
-      margin-bottom: 8px
-    }
-
-    .step-icon svg {
-      width: 28px;
-      height: 28px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.5;
-      margin: 0 auto
-    }
-
-    .step h4 {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      color: var(--primary)
-    }
-
-    .step p {
-      font-size: 10px;
-      color: var(--gray);
-      line-height: 1.5
-    }
-
-    .testimonial {
-      background: #f8fafc;
-      border-radius: var(--radius);
-      padding: 32px;
-      border: 1px solid var(--gray-light);
-      position: relative
-    }
-
-    .testimonial-header {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px
-    }
-
-    .testimonial-quote {
-      font-size: 48px;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 8px
-    }
-
-    .testimonial p {
-      font-size: 14px;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.7;
-      margin-bottom: 16px
-    }
-
-    .testimonial-author {
-      font-size: 12px;
-      color: var(--gray)
-    }
-
-    .testimonial-author strong {
-      display: block;
-      color: var(--primary);
-      font-style: normal;
-      font-size: 13px
-    }
-
-    .cta {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      padding: 48px 0
-    }
-
-    .cta-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px
-    }
-
-    .cta-text h3 {
-      color: var(--white);
-      font-size: 22px;
-      font-weight: 800
-    }
-
-    .cta-text p {
-      color: var(--gray);
-      font-size: 14px;
-      margin-top: 4px
-    }
-
-    .cta-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: var(--primary);
-      padding: 16px 36px;
       border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      transition: var(--transition);
-      border: 2px solid var(--accent);
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(201, 168, 76, .3)
-    }
-
-    .footer {
-      background: var(--primary);
-      padding: 40px 0 24px;
-      border-top: 1px solid rgba(201, 168, 76, .15)
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr repeat(3, 1fr);
-      gap: 32px;
-      align-items: start
-    }
-
-    .footer-brand .logo {
-      margin-bottom: 16px
-    }
-
-    .footer-brand p {
-      color: var(--gray);
-      font-size: 12px;
-      line-height: 1.7
-    }
-
-    .footer-col h4 {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px
-    }
-
-    .footer-col a,
-    .footer-col p {
-      color: var(--gray);
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-      transition: var(--transition)
-    }
-
-    .footer-col a:hover {
-      color: var(--accent)
-    }
-
-    .footer-bottom {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
       display: flex;
       justify-content: space-between;
-      color: var(--gray);
-      font-size: 11px
+      align-items: center;
+      border: 1px dashed rgba(197, 160, 89, 0.3);
     }
 
-    @media(max-width:1024px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center
-      }
-
-      .hero-content p {
-        margin: 0 auto 32px
-      }
-
-      .hero-buttons {
-        justify-content: center
-      }
-
-      .hero-image {
-        display: none
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
-
-      .projects-layout {
-        grid-template-columns: 1fr
-      }
-
-      .projects-grid {
-        grid-template-columns: repeat(3, 1fr)
-      }
-
-      .process-layout {
-        grid-template-columns: 1fr
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
+    .gecian-res-left span {
+      font-size: 10px;
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #e2e8f0;
     }
 
-    @media(max-width:768px) {
-      .hero-content h1 {
-        font-size: 36px
-      }
+    .gecian-res-left strong {
+      font-size: 32px;
+      line-height: 1;
+      font-weight: 800;
+      color: #C5A059;
+    }
 
-      .hero-features {
-        grid-template-columns: repeat(2, 1fr)
-      }
+    .gecian-res-right span {
+      font-size: 10px;
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+    }
 
-      .services-grid {
-        grid-template-columns: 1fr
-      }
+    .gecian-res-right strong {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
 
-      .stats-grid {
-        grid-template-columns: repeat(2, 1fr)
-      }
+    /* Proceso */
+    .gecian-proceso {
+      padding: 80px 0;
+      background-color: #ffffff;
+    }
 
-      .projects-grid {
-        grid-template-columns: 1fr
-      }
+    .gecian-proceso-grid {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 50px;
+    }
 
-      .process-steps {
-        grid-template-columns: repeat(3, 1fr)
-      }
+    .gecian-step {
+      flex: 1;
+      text-align: center;
+    }
 
-      .cta-inner {
+    .gecian-step-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: #C5A059;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .gecian-step h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #001D3D;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
+    .gecian-step p {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+    }
+
+    /* Testimonial */
+    .gecian-testimonial {
+      background-color: #f8fafc;
+      border-radius: 12px;
+      padding: 40px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+
+    .gecian-testimonial-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #C5A059;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .gecian-testimonial p {
+      font-size: 18px;
+      color: #001D3D;
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    .gecian-testimonial-author strong {
+      display: block;
+      color: #001D3D;
+      font-size: 14px;
+    }
+
+    .gecian-testimonial-author {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* CTA */
+    .gecian-cta {
+      background-color: #001D3D;
+      /* Azul Marino */
+      padding: 30px 0;
+      /* Más delgado */
+      border-top: 1px solid rgba(197, 160, 89, 0.2);
+    }
+
+    .gecian-cta .gecian-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gecian-cta-text {
+      text-align: left;
+    }
+
+    .gecian-cta h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .gecian-cta p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin: 5px 0 0;
+    }
+
+    .gecian-cta-btn {
+      display: inline-block;
+      background-color: #C5A059;
+      /* Boton dorado */
+      color: #001D3D;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    .gecian-footer {
+      background-color: #001D3D;
+      color: #ffffff;
+      padding: 60px 0 30px;
+    }
+
+    .gecian-footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .gecian-footer-brand h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 5px;
+      letter-spacing: 2px;
+      color: #ffffff;
+    }
+
+    .gecian-footer-brand span {
+      color: #C5A059;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .gecian-footer-contact {
+      text-align: right;
+    }
+
+    .gecian-footer-contact p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .gecian-footer-contact a {
+      color: #C5A059;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+
+      .gecian-hero-content,
+      .gecian-pc-layout {
         flex-direction: column;
-        text-align: center
       }
 
-      .nav-links {
-        display: none
+      .gecian-services-grid,
+      .gecian-projects-grid,
+      .gecian-proceso-grid {
+        flex-direction: column;
+        gap: 20px;
       }
 
-      .footer-grid {
-        grid-template-columns: 1fr
-      }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px)
+      .gecian-stats-grid {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+        text-align: center;
       }
 
-      to {
-        opacity: 1;
-        transform: translateY(0)
+      .gecian-header {
+        flex-direction: column;
+        gap: 20px;
       }
-    }
 
-    .animate {
-      animation: fadeUp .6s ease forwards;
-      opacity: 0
+      .gecian-hero-image {
+        width: 100%;
+      }
+
+      .gecian-footer-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .gecian-footer-contact {
+        text-align: center;
+      }
+
+      .gecian-cta .gecian-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .gecian-cta-text {
+        text-align: center;
+      }
     }
   </style>
-</head>
 
-<body>
+  <div class="gecian-wrapper">
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="logo">
-        <div class="logo-icon">G</div>
-        <div class="logo-text">
-          <h2>GECIAN</h2>
-          <span>Estrategia · Técnica · Resultados</span>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#proceso">Proceso</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-      <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Agendar
-        Reunión</button>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="container hero-grid">
-      <div class="hero-content animate">
-        <h1>GESTIÓN<span>INMOBILIARIA</span></h1>
-        <p>Maximizamos el valor de tus activos inmobiliarios con gestión integral y visión estratégica.</p>
-        <div class="hero-buttons">
-          <button class="btn-primary"
-            onclick="document.getElementById('calculadora').scrollIntoView({behavior:'smooth'})">Calcular Rentabilidad
-            <span>→</span></button>
-          <button class="btn-outline"
-            onclick="document.getElementById('proyectos').scrollIntoView({behavior:'smooth'})">Ver Proyectos</button>
-        </div>
-        <div class="hero-features">
-          <div class="hero-feat">
-            <div class="hero-feat-icon"><svg viewBox="0 0 24 24">
-                <path
-                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg></div>
-            <h4>Gestión Integral</h4>
+    <!-- HERO SECTION -->
+    <section class="gecian-hero">
+      <div class="gecian-container">
+        <header class="gecian-header">
+          <div class="gecian-logo">
+            <div class="gecian-logo-icon">G</div>
+            <div class="gecian-logo-text">
+              <h2>GECIAN</h2>
+              <span>Estrategia · Técnica · Resultados</span>
+            </div>
           </div>
-          <div class="hero-feat">
-            <div class="hero-feat-icon"><svg viewBox="0 0 24 24">
-                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-              </svg></div>
-            <h4>Comercialización Efectiva</h4>
+        </header>
+
+        <div class="gecian-hero-content">
+          <div class="gecian-hero-text">
+            <h1>GESTIÓN<br><span>INMOBILIARIA</span></h1>
+            <p>Maximizamos el valor de tus activos inmobiliarios con gestión integral y visión estratégica.</p>
+
+            <div class="gecian-hero-features">
+              <div class="gecian-hf-item">
+                <div class="gecian-hf-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <span>Gestión Integral</span>
+              </div>
+              <div class="gecian-hf-item">
+                <div class="gecian-hf-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <span>Comercialización Efectiva</span>
+              </div>
+              <div class="gecian-hf-item">
+                <div class="gecian-hf-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <span>Desarrollo Inmobiliario</span>
+              </div>
+              <div class="gecian-hf-item">
+                <div class="gecian-hf-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span>Valor y Rentabilidad</span>
+              </div>
+            </div>
           </div>
-          <div class="hero-feat">
-            <div class="hero-feat-icon"><svg viewBox="0 0 24 24">
+          <div class="gecian-hero-image">
+            <img src="img/hero-building.png" alt="Edificio moderno">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="gecian-services" id="servicios">
+      <div class="gecian-container">
+        <div class="gecian-title-center">
+          <h2>NUESTROS SERVICIOS</h2>
+        </div>
+        <div class="gecian-services-grid">
+          <div class="gecian-service-card">
+            <div class="gecian-service-icon">
+              <svg viewBox="0 0 24 24">
                 <path
                   d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg></div>
-            <h4>Desarrollo Inmobiliario</h4>
+              </svg>
+            </div>
+            <h3>Gestión de Activos</h3>
+            <p>Administración eficiente para maximizar el rendimiento y la valorización de tus activos inmobiliarios.
+            </p>
           </div>
-          <div class="hero-feat">
-            <div class="hero-feat-icon"><svg viewBox="0 0 24 24">
+          <div class="gecian-service-card">
+            <div class="gecian-service-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3>Comercialización</h3>
+            <p>Estrategias de marketing y ventas para posicionar y vender tu proyecto al mejor valor del mercado.</p>
+          </div>
+          <div class="gecian-service-card highlight">
+            <div class="gecian-service-icon">
+              <svg viewBox="0 0 24 24">
                 <path
-                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg></div>
-            <h4>Valor y Rentabilidad</h4>
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3>Desarrollo Inmobiliario</h3>
+            <p>Desde la idea hasta la ejecución, desarrollamos proyectos inmobiliarios con enfoque de mercado.</p>
+          </div>
+          <div class="gecian-service-card">
+            <div class="gecian-service-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+              </svg>
+            </div>
+            <h3>Consultoría Inmobiliaria</h3>
+            <p>Análisis y asesoría estratégica para la toma de decisiones inteligentes en bienes inmobiliarios.</p>
           </div>
         </div>
       </div>
-      <div class="hero-image animate" style="animation-delay:.3s">
-        <img src="img/hero-building.png" alt="Edificio corporativo moderno" loading="eager">
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SERVICIOS -->
-  <section class="services" id="servicios">
-    <div class="container">
-      <div class="section-title">
-        <h2>NUESTROS SERVICIOS</h2>
-      </div>
-      <div class="services-grid">
-        <div class="service-card animate">
-          <div class="service-icon"><svg viewBox="0 0 24 24">
-              <path
-                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg></div>
-          <h3>Gestión de Activos</h3>
-          <p>Administración eficiente para maximizar el rendimiento y la valorización de tus activos inmobiliarios.</p>
-        </div>
-        <div class="service-card animate" style="animation-delay:.1s">
-          <div class="service-icon"><svg viewBox="0 0 24 24">
-              <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg></div>
-          <h3>Comercialización</h3>
-          <p>Estrategias de marketing y ventas para posicionar y vender tu proyecto al mejor valor del mercado.</p>
-        </div>
-        <div class="service-card featured animate" style="animation-delay:.2s">
-          <div class="service-icon"><svg viewBox="0 0 24 24">
-              <path
-                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg></div>
-          <h3>Desarrollo Inmobiliario</h3>
-          <p>Desde la idea hasta la ejecución, desarrollamos proyectos inmobiliarios con enfoque de mercado.</p>
-        </div>
-        <div class="service-card animate" style="animation-delay:.3s">
-          <div class="service-icon"><svg viewBox="0 0 24 24">
-              <path
-                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-            </svg></div>
-          <h3>Consultoría Inmobiliaria</h3>
-          <p>Análisis y asesoría estratégica para la toma de decisiones inteligentes en bienes inmobiliarios.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section class="stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item animate">
-          <div class="stat-number" data-target="180">0</div>
-          <div class="stat-label">Activos gestionados</div>
-        </div>
-        <div class="stat-item animate">
-          <div class="stat-number">1.2M+ m²</div>
-          <div class="stat-label">En gestión inmobiliaria</div>
-        </div>
-        <div class="stat-item animate">
-          <div class="stat-number" data-target="25" data-suffix="%">0</div>
-          <div class="stat-label">Incremento promedio en valorización</div>
-        </div>
-        <div class="stat-item animate">
-          <div class="stat-number" data-target="10">0</div>
-          <div class="stat-label">Años de experiencia</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROYECTOS + CALCULADORA -->
-  <section class="projects-section" id="proyectos">
-    <div class="container">
-      <div class="projects-layout">
-        <div>
-          <div class="section-title-left">
-            <h2>PROYECTOS DESTACADOS</h2>
+    <!-- STATS -->
+    <section class="gecian-stats">
+      <div class="gecian-container">
+        <div class="gecian-stats-grid">
+          <div class="gecian-stat-item">
+            <div class="gecian-stat-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <div class="gecian-stat-text">
+              <h4>180+</h4>
+              <p>Activos gestionados</p>
+            </div>
           </div>
-          <div class="projects-grid">
-            <div class="project-card animate">
-              <div class="project-img">
-                <img src="img/project-corporate.png" alt="Edificio Corporativo Gecian" loading="lazy">
-                <span class="project-badge">Destacado</span>
+          <div class="gecian-stat-item">
+            <div class="gecian-stat-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div class="gecian-stat-text">
+              <h4>1.2M+ m²</h4>
+              <p>En gestión inmobiliaria</p>
+            </div>
+          </div>
+          <div class="gecian-stat-item">
+            <div class="gecian-stat-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <div class="gecian-stat-text">
+              <h4>25%</h4>
+              <p>Incremento promedio en valorización</p>
+            </div>
+          </div>
+          <div class="gecian-stat-item">
+            <div class="gecian-stat-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <div class="gecian-stat-text">
+              <h4>10+</h4>
+              <p>Años de experiencia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & CALCULATOR -->
+    <section class="gecian-projects-calc" id="proyectos">
+      <div class="gecian-container gecian-pc-layout">
+
+        <div class="gecian-projects">
+          <h2>Proyectos Destacados</h2>
+          <div class="gecian-projects-grid">
+            <div class="gecian-project-card">
+              <div class="gecian-project-img">
+                <img src="img/project-corporate.png" alt="Edificio Corporativo Gecian">
               </div>
-              <div class="project-info">
-                <h3>Edificio Corporativo Gecian</h3>
-                <p class="project-type">Edificación empresarial</p>
-                <div class="project-meta">
+              <div class="gecian-project-info">
+                <h4>Edificio Corporativo Gecian</h4>
+                <p>Edificación empresarial</p>
+                <div class="gecian-project-meta">
                   <span>📍 Lima, Perú</span>
                   <span>📐 8,500 m²</span>
                 </div>
-                <a href="#" class="project-link">VER DETALLES →</a>
+                <a href="#" class="gecian-project-link">VER DETALLES →</a>
               </div>
             </div>
-            <div class="project-card animate" style="animation-delay:.15s">
-              <div class="project-img">
-                <img src="img/project-residential.png" alt="Altavista Residencial" loading="lazy">
-                <span class="project-badge">Nuevo</span>
+            <div class="gecian-project-card">
+              <div class="gecian-project-img">
+                <img src="img/project-residential.png" alt="Altavista Residencial">
               </div>
-              <div class="project-info">
-                <h3>Altavista Residencial</h3>
-                <p class="project-type">Proyecto residencial</p>
-                <div class="project-meta">
+              <div class="gecian-project-info">
+                <h4>Altavista Residencial</h4>
+                <p>Proyecto residencial</p>
+                <div class="gecian-project-meta">
                   <span>📍 Juliaca, Perú</span>
                   <span>📐 15,200 m²</span>
                 </div>
-                <a href="#" class="project-link">VER DETALLES →</a>
+                <a href="#" class="gecian-project-link">VER DETALLES →</a>
               </div>
             </div>
-            <div class="project-card animate" style="animation-delay:.3s">
-              <div class="project-img">
-                <img src="img/project-commercial.png" alt="Centro Comercial Innova" loading="lazy">
+            <div class="gecian-project-card">
+              <div class="gecian-project-img">
+                <img src="img/project-commercial.png" alt="Centro Comercial Innova">
               </div>
-              <div class="project-info">
-                <h3>Centro Comercial Innova</h3>
-                <p class="project-type">Desarrollo comercial</p>
-                <div class="project-meta">
+              <div class="gecian-project-info">
+                <h4>Centro Comercial Innova</h4>
+                <p>Desarrollo comercial</p>
+                <div class="gecian-project-meta">
                   <span>📍 Arequipa, Perú</span>
                   <span>📐 12,000 m²</span>
                 </div>
-                <a href="#" class="project-link">VER DETALLES →</a>
+                <a href="#" class="gecian-project-link">VER DETALLES →</a>
               </div>
             </div>
           </div>
         </div>
-        <!-- CALCULADORA -->
-        <div class="calculator animate" id="calculadora">
-          <h3>Calcula el Potencial de tu Inversión</h3>
-          <div class="calc-group">
-            <label for="calc-tipo">Tipo de Propiedad</label>
-            <select id="calc-tipo">
-              <option value="">Seleccionar</option>
-              <option value="residencial">Residencial</option>
-              <option value="comercial">Comercial</option>
-              <option value="corporativo">Corporativo</option>
-              <option value="industrial">Industrial</option>
-            </select>
-          </div>
-          <div class="calc-group">
-            <label for="calc-ubicacion">Ubicación</label>
-            <select id="calc-ubicacion">
-              <option value="">Seleccionar</option>
-              <option value="lima">Lima</option>
-              <option value="arequipa">Arequipa</option>
-              <option value="juliaca">Juliaca</option>
-              <option value="cusco">Cusco</option>
-              <option value="puno">Puno</option>
-            </select>
-          </div>
-          <div class="calc-group">
-            <label for="calc-area">Área (m²)</label>
-            <input type="number" id="calc-area" placeholder="Ej. 1000" min="1">
-          </div>
-          <button class="calc-btn" id="calc-btn" onclick="calcularRentabilidad()">Calcular Rentabilidad</button>
-          <div class="calc-result" id="calc-result" style="display:none;">
-            <div class="calc-result-row">
-              <div>
-                <div class="result-label">Rentabilidad Estimada</div>
-                <div class="result-value" id="result-percent">0%</div>
-              </div>
-              <div>
-                <div class="result-horizon">Horizonte<strong id="result-horizon">5 años</strong></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PROCESO -->
-  <section class="process" id="proceso">
-    <div class="container">
-      <div class="section-title">
-        <h2>NUESTRO PROCESO</h2>
+        <div class="gecian-calculator">
+          <h3>Calcula el potencial de tu inversión</h3>
+          <div class="gecian-input-group">
+            <label>Tipo de Propiedad</label>
+            <input type="text" placeholder="Ej. Residencial, Comercial...">
+          </div>
+          <div class="gecian-input-group">
+            <label>Ubicación</label>
+            <input type="text" placeholder="Ej. Lima, Arequipa...">
+          </div>
+          <div class="gecian-input-group">
+            <label>Área (m²)</label>
+            <input type="text" placeholder="Ej. 1000">
+          </div>
+          <button class="gecian-calc-btn">Calcular Rentabilidad</button>
+
+          <div class="gecian-calc-result">
+            <div class="gecian-res-left">
+              <span>Rentabilidad Estimada</span>
+              <strong>15.8%</strong>
+            </div>
+            <div class="gecian-res-right">
+              <span>Horizonte</span>
+              <strong>5 años</strong>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="process-layout">
-        <div class="process-steps">
-          <div class="step animate">
-            <div class="step-number">01</div>
-            <div class="step-icon"><svg viewBox="0 0 24 24">
-                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg></div>
-            <h4>Análisis</h4>
+    </section>
+
+    <!-- PROCESO Y TESTIMONIO -->
+    <section class="gecian-proceso" id="proceso">
+      <div class="gecian-container">
+        <div class="gecian-title-center">
+          <h2>NUESTRO PROCESO</h2>
+        </div>
+
+        <div class="gecian-proceso-grid">
+          <div class="gecian-step">
+            <div class="gecian-step-num">01</div>
+            <h4>ANÁLISIS</h4>
             <p>Evaluamos el potencial del activo y las oportunidades del mercado.</p>
           </div>
-          <div class="step animate" style="animation-delay:.1s">
-            <div class="step-number">02</div>
-            <div class="step-icon"><svg viewBox="0 0 24 24">
-                <path
-                  d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg></div>
-            <h4>Estrategia</h4>
+          <div class="gecian-step">
+            <div class="gecian-step-num">02</div>
+            <h4>ESTRATEGIA</h4>
             <p>Diseñamos la mejor estrategia para maximizar valor.</p>
           </div>
-          <div class="step animate" style="animation-delay:.2s">
-            <div class="step-number">03</div>
-            <div class="step-icon"><svg viewBox="0 0 24 24">
-                <path
-                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg></div>
-            <h4>Gestión</h4>
+          <div class="gecian-step">
+            <div class="gecian-step-num">03</div>
+            <h4>GESTIÓN</h4>
             <p>Implementamos un plan de gestión integral del activo.</p>
           </div>
-          <div class="step animate" style="animation-delay:.3s">
-            <div class="step-number">04</div>
-            <div class="step-icon"><svg viewBox="0 0 24 24">
-                <path
-                  d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6 3 3 0 000 6zm-9.464.636l7.928-7.928" />
-              </svg></div>
-            <h4>Comercialización</h4>
+          <div class="gecian-step">
+            <div class="gecian-step-num">04</div>
+            <h4>COMERCIALIZACIÓN</h4>
             <p>Ejecutamos acciones comerciales efectivas para resultados.</p>
           </div>
-          <div class="step animate" style="animation-delay:.4s">
-            <div class="step-number">05</div>
-            <div class="step-icon"><svg viewBox="0 0 24 24">
-                <path
-                  d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-              </svg></div>
-            <h4>Resultados</h4>
+          <div class="gecian-step">
+            <div class="gecian-step-num">05</div>
+            <h4>RESULTADOS</h4>
             <p>Medimos, optimizamos y generamos valor sostenible.</p>
           </div>
         </div>
-        <div class="testimonial animate">
-          <div class="testimonial-header">Resultados que Generan Confianza</div>
-          <div class="testimonial-quote">"</div>
-          <p>Gracias a la gestión de GECIAN, logramos optimizar el valor de nuestro portafolio inmobiliario en más de un
-            25%.</p>
-          <div class="testimonial-author">
+
+        <div class="gecian-testimonial">
+          <div class="gecian-testimonial-title">RESULTADOS QUE GENERAN CONFIANZA</div>
+          <p>"Gracias a la gestión de GECIAN, logramos optimizar el valor de nuestro portafolio inmobiliario en más de
+            un 25%."</p>
+          <div class="gecian-testimonial-author">
             <strong>Gerente de Inversiones</strong>
             Fondo Inmobiliario Privado
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="cta" id="contacto">
-    <div class="container cta-inner">
-      <div class="cta-text">
-        <h3>¿Listo para maximizar el valor de tus activos?</h3>
-        <p>Hablemos sobre cómo podemos ayudarte.</p>
+    <!-- CTA & FOOTER -->
+    <section class="gecian-cta" id="contacto">
+      <div class="gecian-container">
+        <div class="gecian-cta-text">
+          <h2>¿LISTO PARA MAXIMIZAR EL VALOR DE TUS ACTIVOS?</h2>
+          <p>Hablemos sobre cómo podemos ayudarte.</p>
+        </div>
+        <a href="#" class="gecian-cta-btn">AGENDAR REUNIÓN →</a>
       </div>
-      <button class="cta-btn">AGENDAR REUNIÓN →</button>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="logo">
-            <div class="logo-icon">G</div>
-            <div class="logo-text">
-              <h2>GECIAN</h2>
-              <span>Estrategia · Técnica · Resultados</span>
-            </div>
+    <footer class="gecian-footer">
+      <div class="gecian-container">
+        <div class="gecian-footer-grid">
+          <div class="gecian-footer-brand">
+            <h3>GRUPO</h3>
+            <h3>GECIAN</h3>
+            <span>Estrategia · Técnica · Resultados</span>
           </div>
-          <p>Grupo empresarial especializado en gestión, comercialización y desarrollo de activos inmobiliarios.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
-          <p>📞 +51 999 123 456</p>
-          <p>✉️ info@gecian.com</p>
-        </div>
-        <div class="footer-col">
-          <h4>Ubicación</h4>
-          <p>📍 Jr. Los Incas 123, Juliaca</p>
-          <p>Puno, Perú</p>
-        </div>
-        <div class="footer-col">
-          <h4>Web</h4>
-          <a href="#">🌐 www.gecian.com</a>
+
+          <div class="gecian-footer-contact">
+            <p>+51 999 123 456</p>
+            <p>info@gecian.com</p>
+            <p>Jr. Los Incas 123, Juliaca<br>Puno, Perú</p>
+            <a href="https://www.gecian.com" target="_blank">www.gecian.com</a>
+          </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Grupo Gecian. Todos los derechos reservados.</span>
-        <span>Diseñado con visión estratégica</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script>
-    /* ========== CALCULADORA DE RENTABILIDAD ========== */
-    function calcularRentabilidad() {
-      const tipo = document.getElementById('calc-tipo').value;
-      const ubicacion = document.getElementById('calc-ubicacion').value;
-      const area = parseFloat(document.getElementById('calc-area').value);
-      const resultDiv = document.getElementById('calc-result');
+  </div>
+  <!-- ========================================== -->
+  <!-- HASTA AQUÍ -->
+  <!-- ========================================== -->
 
-      if (!tipo || !ubicacion || !area || area <= 0) {
-        alert('Por favor, completa todos los campos.');
-        return;
-      }
-
-      // Base rates by property type
-      const tipoRates = { residencial: 10.5, comercial: 14.2, corporativo: 16.8, industrial: 12.0 };
-      // Location multipliers
-      const ubiMultiplier = { lima: 1.15, arequipa: 1.05, juliaca: 0.95, cusco: 1.10, puno: 0.90 };
-      // Area bonus: larger areas get diminishing extra returns
-      const areaBonus = Math.log10(area / 100) * 2.5;
-
-      let rate = (tipoRates[tipo] || 12) * (ubiMultiplier[ubicacion] || 1) + Math.max(0, areaBonus);
-      rate = Math.min(rate, 28); // cap at 28%
-      rate = Math.max(rate, 5);  // floor at 5%
-
-      // Horizon depends on property type
-      const horizons = { residencial: 5, comercial: 4, corporativo: 3, industrial: 6 };
-      const horizon = horizons[tipo] || 5;
-
-      // Animate result
-      resultDiv.style.display = 'block';
-      const percentEl = document.getElementById('result-percent');
-      const horizonEl = document.getElementById('result-horizon');
-      horizonEl.innerHTML = horizon + ' años';
-
-      // Count-up animation
-      let current = 0;
-      const target = parseFloat(rate.toFixed(1));
-      const step = target / 30;
-      const interval = setInterval(() => {
-        current += step;
-        if (current >= target) { current = target; clearInterval(interval); }
-        percentEl.textContent = current.toFixed(1) + '%';
-      }, 30);
-    }
-
-    /* ========== SCROLL ANIMATIONS ========== */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.animate').forEach(el => {
-      el.style.animationPlayState = 'paused';
-      observer.observe(el);
-    });
-
-    /* ========== STAT COUNTER ========== */
-    document.querySelectorAll('.stat-number[data-target]').forEach(el => {
-      const obs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          const target = parseInt(el.dataset.target);
-          const suffix = el.dataset.suffix || '+';
-          let current = 0;
-          const step = Math.ceil(target / 40);
-          const interval = setInterval(() => {
-            current += step;
-            if (current >= target) { current = target; clearInterval(interval); }
-            el.textContent = current + suffix;
-          }, 40);
-          obs.unobserve(el);
-        }
-      }, { threshold: 0.5 });
-      obs.observe(el);
-    });
-
-    /* ========== SMOOTH SCROLL ========== */
-    document.querySelectorAll('a[href^="#"]').forEach(a => {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const target = document.querySelector(a.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  </script>
 </body>
 
 </html>
